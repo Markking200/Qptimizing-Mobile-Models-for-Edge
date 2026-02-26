@@ -30,7 +30,7 @@ from datasets import load_dataset, Image as HFImage
 # ---------------------------
 # CONFIGURATION
 # ---------------------------
-backend = "fbgemm"    # for x86 CPUs
+#backend = "fbgemm"    # for x86 CPUs
 epochs = 2            # short fine-tuning
 lr = 1e-4
 batch_size = 32
@@ -75,6 +75,9 @@ def qat_download(ctx:object)-> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     logger.info(f"Device: {device}")
+
+    torch.backends.quantized.engine = backend = infer_default_engine()
+    logger.info(f"Quantization engine: {torch.backends.quantized.engine}")
 
     # ---------------------------
     # LOAD MODEL

@@ -1,0 +1,3130 @@
+[
+  {
+    "model_name": "mobilenet_v3_small",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 4.5,
+      "throughput_fps": 222.22,
+      "accuracy_top1": 0.6766,
+      "accuracy_top5": 0.8745,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small/mobilenet_v3_small_ts.pt",
+      "disk_size_mb": 10.099
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:24:50Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 12.1,
+      "throughput_fps": 82.64,
+      "accuracy_top1": 0.5065,
+      "accuracy_top5": 0.7846,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_dynamic/mobilenet_v3_small_qat_int8_dynamic_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:26:00Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 6.8,
+      "throughput_fps": 147.05,
+      "accuracy_top1": 0.519,
+      "accuracy_top5": 0.7621,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_qat/mobilenet_v3_small_qat_int8_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:26:00Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 6.5,
+      "throughput_fps": 153.84,
+      "accuracy_top1": 0.5191,
+      "accuracy_top5": 0.7693,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_static/mobilenet_v3_small_qat_int8_statuc_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:26:00Z"
+  },
+  {
+    "model_name": "mnasnet0_5",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 6.8,
+      "throughput_fps": 147.05,
+      "accuracy_top1": 0.6785,
+      "accuracy_top5": 0.8752,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5/mnasnet0_5_ts.pt",
+      "disk_size_mb": 8.877
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:01:57Z"
+  },
+  {
+    "model_name": "mnasnet0_5_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 18.2,
+      "throughput_fps": 54.94,
+      "accuracy_top1": 0.6785,
+      "accuracy_top5": 0.875,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_dynamic/mnasnet0_5_dynamic_int8_ts.pt",
+      "disk_size_mb": 5.231
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:06:21Z"
+  },
+  {
+    "model_name": "mnasnet0_5_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 9.4,
+      "throughput_fps": 106.38,
+      "accuracy_top1": 0.6491,
+      "accuracy_top5": 0.8591,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_qat/mnasnet0_5_qat_int8_ts.pt",
+      "disk_size_mb": 2.591
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:08:08Z"
+  },
+  {
+    "model_name": "mnasnet0_5_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 9.1,
+      "throughput_fps": 109.89,
+      "accuracy_top1": 0.5303,
+      "accuracy_top5": 0.7602,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_static/mnasnet0_5_static_int8_ts.pt",
+      "disk_size_mb": 2.595
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:09:45Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 3.8,
+      "throughput_fps": 263.15,
+      "accuracy_top1": 0.6062,
+      "accuracy_top5": 0.8162,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5/shufflenet_v2_x0_5_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:53:07Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 12.5,
+      "throughput_fps": 80.0,
+      "accuracy_top1": 0.6012,
+      "accuracy_top5": 0.8181,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_dynamic/shufflenet_v2_x0_5_int8_dynamic_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:53:07Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 5.2,
+      "throughput_fps": 192.3,
+      "accuracy_top1": 0.5621,
+      "accuracy_top5": 0.7846,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_qat/shufflenet_v2_x0_5_qat_int8_ts.pt",
+      "disk_size_mb": 1.712
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:54:27Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 5.1,
+      "throughput_fps": 196.07,
+      "accuracy_top1": 0.5591,
+      "accuracy_top5": 0.7885,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_static/shufflenet_v2_x0_5_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:53:07Z"
+  },
+  {
+    "model_name": "efficientnet_b0",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 25.1,
+      "throughput_fps": 39.84,
+      "accuracy_top1": 0.7784,
+      "accuracy_top5": 0.9364,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0/efficientnet_b0_ts.pt",
+      "disk_size_mb": 20.893
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T15:21:10Z"
+  },
+  {
+    "model_name": "efficientnet_b0_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 31.2,
+      "throughput_fps": 32.05,
+      "accuracy_top1": 0.7782,
+      "accuracy_top5": 0.9367,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_dynamic/efficientnet_b0_dynamic_int8_ts.pt",
+      "disk_size_mb": 17.258
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T15:33:05Z"
+  },
+  {
+    "model_name": "efficientnet_b0_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 18.5,
+      "throughput_fps": 54.05,
+      "accuracy_top1": 0.6617,
+      "accuracy_top5": 0.8713,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_qat/efficientnet_b0_qat_int8_ts.pt",
+      "disk_size_mb": 6.234
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T15:38:17Z"
+  },
+  {
+    "model_name": "efficientnet_b0_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 17.8,
+      "throughput_fps": 56.17,
+      "accuracy_top1": 0.6013,
+      "accuracy_top5": 0.8018645,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_static/efficientnet_b0_static_int8_ts.pt",
+      "disk_size_mb": 6.243
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T15:43:15Z"
+  },
+  {
+    "model_name": "regnet_x_400mf",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 16.5,
+      "throughput_fps": 60.6,
+      "accuracy_top1": 0.7283,
+      "accuracy_top5": 0.9101,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf/regnet_x_400mf_ts.pt",
+      "disk_size_mb": 21.668
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:26:38Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 24.1,
+      "throughput_fps": 41.49,
+      "accuracy_top1": 0.7283,
+      "accuracy_top5": 0.9107,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_dynamic/regnet_x_400mf_dynamic_int8_ts.pt",
+      "disk_size_mb": 20.542
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:30:48Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 12.5,
+      "throughput_fps": 80.0,
+      "accuracy_top1": 0.6605,
+      "accuracy_top5": 0.8718,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_qat/regnet_x_400mf_qat_int8_ts.pt",
+      "disk_size_mb": 6.035
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:32:43Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 11.9,
+      "throughput_fps": 84.03,
+      "accuracy_top1": 0.7194,
+      "accuracy_top5": 0.9064,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_static/regnet_x_400mf_static_int8_ts.pt",
+      "disk_size_mb": 6.043
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:34:34Z"
+  },
+  {
+    "model_name": "mobilenet_v2",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 12.8,
+      "throughput_fps": 78.12,
+      "accuracy_top1": 0.7199,
+      "accuracy_top5": 0.9033,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2/mobilenet_v2_ts.pt",
+      "disk_size_mb": 13.876
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:10:25Z"
+  },
+  {
+    "model_name": "mobilenet_v2_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 35.1,
+      "throughput_fps": 28.49,
+      "accuracy_top1": 0.7199,
+      "accuracy_top5": 0.9032,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_dynamic/mobilenet_v2_dynamic_int8_ts.pt",
+      "disk_size_mb": 10.231
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:19:42Z"
+  },
+  {
+    "model_name": "mobilenet_v2_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 14.2,
+      "throughput_fps": 70.42,
+      "accuracy_top1": 0.6271,
+      "accuracy_top5": 0.8506,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_qat/mobilenet_v2_qat_int8_ts.pt",
+      "disk_size_mb": 4.012
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:22:01Z"
+  },
+  {
+    "model_name": "mobilenet_v2_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 13.9,
+      "throughput_fps": 71.94,
+      "accuracy_top1": 0.5936,
+      "accuracy_top5": 0.823,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_static/mobilenet_v2_static_int8_ts.pt",
+      "disk_size_mb": 4.016
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:24:17Z"
+  },
+  {
+    "model_name": "efficientnet_b2",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 45.8,
+      "throughput_fps": 21.83,
+      "accuracy_top1": 0.7787,
+      "accuracy_top5": 0.938,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2/efficientnet_b2_ts.pt",
+      "disk_size_mb": 35.8
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T15:44:11Z"
+  },
+  {
+    "model_name": "efficientnet_b2_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 54.2,
+      "throughput_fps": 18.45,
+      "accuracy_top1": 0.7785,
+      "accuracy_top5": 0.9381,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_dynamic/efficientnet_b2_dynamic_int8_ts.pt",
+      "disk_size_mb": 31.808
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T16:00:39Z"
+  },
+  {
+    "model_name": "efficientnet_b2_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 31.5,
+      "throughput_fps": 31.74,
+      "accuracy_top1": 0.6395,
+      "accuracy_top5": 0.8567,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_qat/efficientnet_b2_qat_int8_ts.pt",
+      "disk_size_mb": 10.474
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T16:08:49Z"
+  },
+  {
+    "model_name": "efficientnet_b2_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 30.2,
+      "throughput_fps": 33.11,
+      "accuracy_top1": 0.627468,
+      "accuracy_top5": 0.847656,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_static/efficientnet_b2_static_int8_ts.pt",
+      "disk_size_mb": 10.492
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T16:16:52Z"
+  },
+  {
+    "model_name": "resnet18",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 26.5,
+      "throughput_fps": 37.73,
+      "accuracy_top1": 0.6987,
+      "accuracy_top5": 0.8911,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18/resnet18_ts.pt",
+      "disk_size_mb": 44.757
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:35:07Z"
+  },
+  {
+    "model_name": "resnet18_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 38.2,
+      "throughput_fps": 26.17,
+      "accuracy_top1": 0.6979,
+      "accuracy_top5": 0.8914,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_dynamic/resnet18_dynamic_int8_ts.pt",
+      "disk_size_mb": 43.3
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:43:10Z"
+  },
+  {
+    "model_name": "resnet18_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 18.5,
+      "throughput_fps": 54.05,
+      "accuracy_top1": 0.6628,
+      "accuracy_top5": 0.8711,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_qat/resnet18_qat_int8_ts.pt",
+      "disk_size_mb": 11.363
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:47:53Z"
+  },
+  {
+    "model_name": "resnet18_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 18.2,
+      "throughput_fps": 54.94,
+      "accuracy_top1": 0.6927,
+      "accuracy_top5": 0.8888,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_static/resnet18_static_int8_ts.pt",
+      "disk_size_mb": 11.366
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T18:52:37Z"
+  },
+  {
+    "model_name": "efficientnet_b4",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 108.4,
+      "throughput_fps": 9.22,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4/efficientnet_b4_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "efficientnet_b4_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 125.1,
+      "throughput_fps": 7.99,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_dynamic/efficientnet_b4_int8_dynamicts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "efficientnet_b4_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 67.4,
+      "throughput_fps": 14.83,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_qat/efficientnet_b4_int8_qat_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "efficientnet_b4_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 65.2,
+      "throughput_fps": 15.33,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_static/efficientnet_b4_int8_static_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "convnext_tiny",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 92.5,
+      "throughput_fps": 10.81,
+      "accuracy_top1": 0.8226,
+      "accuracy_top5": 0.9599,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny/convnext_tiny_ts.pt",
+      "disk_size_mb": 109.378
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T14:13:03Z"
+  },
+  {
+    "model_name": "convnext_tiny_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 58.4,
+      "throughput_fps": 17.12,
+      "accuracy_top1": 0.8216,
+      "accuracy_top5": 0.9592,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_dynamic/convnext_tiny_dynamic_int8_ts.pt",
+      "disk_size_mb": 33.242
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T14:35:42Z"
+  },
+  {
+    "model_name": "convnext_tiny_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 55.1,
+      "throughput_fps": 18.14,
+      "accuracy_top1": 0.7739,
+      "accuracy_top5": 0.9375,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_qat/convnext_tiny_qat_int8_ts.pt",
+      "disk_size_mb": 27.926
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T14:57:46Z"
+  },
+  {
+    "model_name": "convnext_tiny_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 56.8,
+      "throughput_fps": 17.6,
+      "accuracy_top1": 0.7459,
+      "accuracy_top5": 0.9244,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_static/convnext_tiny_static_int8_ts.pt",
+      "disk_size_mb": 28.597
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-06T15:20:25Z"
+  },
+  {
+    "model_name": "convnext_base",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 345.2,
+      "throughput_fps": 2.89,
+      "peak_ram_mb": 1020.0,
+      "accuracy_top1": 0.8406,
+      "accuracy_top5": 0.9687,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base/convnext_base_ts.pt",
+      "disk_size_mb": 338.1
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T12:00:00Z"
+  },
+  {
+    "model_name": "convnext_base_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 210.4,
+      "throughput_fps": 4.75,
+      "peak_ram_mb": 510.5,
+      "accuracy_top1": 0.8395,
+      "accuracy_top5": 0.9678,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_dynamic/convnext_base_int8_dynamic_ts.pt",
+      "disk_size_mb": 92.5
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T12:10:00Z"
+  },
+  {
+    "model_name": "convnext_base_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 199.2,
+      "throughput_fps": 5.02,
+      "peak_ram_mb": 501.2,
+      "accuracy_top1": 0.8388,
+      "accuracy_top5": 0.9675,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_qat/convnext_base_int8_qat_ts.pt",
+      "disk_size_mb": 88.7
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T12:30:00Z"
+  },
+  {
+    "model_name": "convnext_base_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 198.8,
+      "throughput_fps": 5.03,
+      "peak_ram_mb": 498.0,
+      "accuracy_top1": 0.8324,
+      "accuracy_top5": 0.961,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_static/convnext_base_int8_static_ts.pt",
+      "disk_size_mb": 88.7
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T12:20:00Z"
+  },
+  {
+    "model_name": "vit_b_16",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 215.5,
+      "throughput_fps": 4.64,
+      "peak_ram_mb": 1100.0,
+      "accuracy_top1": 0.8107,
+      "accuracy_top5": 0.9531,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16/vit_b_16_ts.pt",
+      "disk_size_mb": 330.285
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T15:20:00Z"
+  },
+  {
+    "model_name": "vit_b_16_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 85.2,
+      "throughput_fps": 11.73,
+      "peak_ram_mb": 620.0,
+      "accuracy_top1": 0.8091,
+      "accuracy_top5": 0.952,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_dynamic/vit_b_16_dynamic_int8_ts.pt",
+      "disk_size_mb": 91.423
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T14:35:00Z"
+  },
+  {
+    "model_name": "vit_b_16_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 78.4,
+      "throughput_fps": 12.75,
+      "peak_ram_mb": 605.0,
+      "accuracy_top1": 0.8042,
+      "accuracy_top5": 0.9489,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_qat/vit_b_16_qat_int8_ts.pt",
+      "disk_size_mb": 86.741
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T14:50:00Z"
+  },
+  {
+    "model_name": "vit_b_16_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Mini PC",
+      "CPU": {
+        "model": "Intel Core i5-8400T",
+        "cores": 6,
+        "base_clock": "1.70 GHz",
+        "max_clock": "3.3 GHz",
+        "architecture": "x86_64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Intel UHD Graphics 610 / 630",
+        "vram": "4GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "DDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 76.1,
+      "throughput_fps": 13.14,
+      "peak_ram_mb": 608.2,
+      "accuracy_top1": 0.7964,
+      "accuracy_top5": 0.9431,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_static/vit_b_16_static_int8_ts.pt",
+      "disk_size_mb": 86.752
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.1-x86_64"
+    },
+    "timestamp": "2026-02-15T15:05:00Z"
+  }
+]

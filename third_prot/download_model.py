@@ -78,7 +78,8 @@ def cmd_download(ctx:Context) -> None:
     out_dir = out_dir / model_name
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    
+    logger.info(f"Downloading:{model_name}")
+
     
     if model_name not in mod_reg:
         raise ValueError(f"Unknown model '{model_name}'. Supporting only: {', '.join(mod_reg)}")

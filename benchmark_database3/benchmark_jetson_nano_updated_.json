@@ -1,0 +1,3170 @@
+[
+  {
+    "model_name": "mobilenet_v3_small",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 6.8,
+      "throughput_fps": 147.05,
+      "peak_ram_mb": 65.0,
+      "accuracy_top1": 0.6766,
+      "accuracy_top5": 0.8745,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small/mobilenet_v3_small_ts.pt",
+      "disk_size_mb": 10.099
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:24:50Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 55.2,
+      "throughput_fps": 18.11,
+      "peak_ram_mb": 42.1,
+      "accuracy_top1": 0.5065,
+      "accuracy_top5": 0.7846,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_dynamic/mobilenet_v3_small_qat_int8_dynamic_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:45:00Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 18.5,
+      "throughput_fps": 54.05,
+      "peak_ram_mb": 35.0,
+      "accuracy_top1": 0.519,
+      "accuracy_top5": 0.7621,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_qat/mobilenet_v3_small_qat_int8_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:26:00Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 17.9,
+      "throughput_fps": 55.86,
+      "peak_ram_mb": 34.8,
+      "accuracy_top1": 0.5191,
+      "accuracy_top5": 0.7693,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_static/mobilenet_v3_small_qat_int8_statuc_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:40:00Z"
+  },
+  {
+    "model_name": "mnasnet0_5",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 8.5,
+      "throughput_fps": 117.64,
+      "peak_ram_mb": 110.0,
+      "accuracy_top1": 0.6785,
+      "accuracy_top5": 0.8752,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5/mnasnet0_5_ts.pt",
+      "disk_size_mb": 8.877
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:01:57Z"
+  },
+  {
+    "model_name": "mnasnet0_5_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 85.3,
+      "throughput_fps": 11.72,
+      "peak_ram_mb": 58.0,
+      "accuracy_top1": 0.6785,
+      "accuracy_top5": 0.875,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_dynamic/mnasnet0_5_dynamic_int8_ts.pt",
+      "disk_size_mb": 5.231
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:06:21Z"
+  },
+  {
+    "model_name": "mnasnet0_5_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 64.8,
+      "throughput_fps": 15.43,
+      "peak_ram_mb": 55.0,
+      "accuracy_top1": 0.6491,
+      "accuracy_top5": 0.8591,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_qat/mnasnet0_5_qat_int8_ts.pt",
+      "disk_size_mb": 2.591
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:08:08Z"
+  },
+  {
+    "model_name": "mnasnet0_5_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 62.5,
+      "throughput_fps": 16.0,
+      "peak_ram_mb": 54.5,
+      "accuracy_top1": 0.5303,
+      "accuracy_top5": 0.7602,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_static/mnasnet0_5_static_int8_ts.pt",
+      "disk_size_mb": 2.595
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:09:45Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 6.2,
+      "throughput_fps": 161.29,
+      "peak_ram_mb": 40.0,
+      "accuracy_top1": 0.6062,
+      "accuracy_top5": 0.8162,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5/shufflenet_v2_x0_5_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:53:07Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 62.1,
+      "throughput_fps": 16.1,
+      "peak_ram_mb": 35.5,
+      "accuracy_top1": 0.6012,
+      "accuracy_top5": 0.8181,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_dynamic/shufflenet_v2_x0_5_int8_dynamic_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:53:07Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 32.1,
+      "throughput_fps": 31.15,
+      "peak_ram_mb": 28.0,
+      "accuracy_top1": 0.5621,
+      "accuracy_top5": 0.7846,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_qat/shufflenet_v2_x0_5_qat_int8_ts.pt",
+      "disk_size_mb": 1.712
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:54:27Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 30.5,
+      "throughput_fps": 32.78,
+      "peak_ram_mb": 28.0,
+      "accuracy_top1": 0.5591,
+      "accuracy_top5": 0.7885,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_static/shufflenet_v2_x0_5_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:53:07Z"
+  },
+  {
+    "model_name": "efficientnet_b0",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 25.4,
+      "throughput_fps": 39.37,
+      "peak_ram_mb": 180.0,
+      "accuracy_top1": 0.7784,
+      "accuracy_top5": 0.9364,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0/efficientnet_b0_ts.pt",
+      "disk_size_mb": 20.893
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T15:21:10Z"
+  },
+  {
+    "model_name": "efficientnet_b0_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 210.3,
+      "throughput_fps": 4.75,
+      "peak_ram_mb": 110.0,
+      "accuracy_top1": 0.7782,
+      "accuracy_top5": 0.9367,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_dynamic/efficientnet_b0_dynamic_int8_ts.pt",
+      "disk_size_mb": 17.258
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T15:33:05Z"
+  },
+  {
+    "model_name": "efficientnet_b0_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 115.8,
+      "throughput_fps": 8.63,
+      "peak_ram_mb": 95.0,
+      "accuracy_top1": 0.6617,
+      "accuracy_top5": 0.8713,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_qat/efficientnet_b0_qat_int8_ts.pt",
+      "disk_size_mb": 6.234
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T15:38:17Z"
+  },
+  {
+    "model_name": "efficientnet_b0_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 112.1,
+      "throughput_fps": 8.92,
+      "peak_ram_mb": 94.5,
+      "accuracy_top1": 0.6103,
+      "accuracy_top5": 0.8021,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_static/efficientnet_b0_static_int8_ts.pt",
+      "disk_size_mb": 6.243
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T15:43:15Z"
+  },
+  {
+    "model_name": "regnet_x_400mf",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 22.4,
+      "throughput_fps": 44.64,
+      "peak_ram_mb": 115.0,
+      "accuracy_top1": 0.7283,
+      "accuracy_top5": 0.9101,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf/regnet_x_400mf_ts.pt",
+      "disk_size_mb": 21.668
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:26:38Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 145.2,
+      "throughput_fps": 6.88,
+      "peak_ram_mb": 105.0,
+      "accuracy_top1": 0.7283,
+      "accuracy_top5": 0.9107,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_dynamic/regnet_x_400mf_dynamic_int8_ts.pt",
+      "disk_size_mb": 20.542
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:30:48Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 68.5,
+      "throughput_fps": 14.59,
+      "peak_ram_mb": 55.4,
+      "accuracy_top1": 0.6605,
+      "accuracy_top5": 0.8718,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_qat/regnet_x_400mf_qat_int8_ts.pt",
+      "disk_size_mb": 6.035
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:32:43Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 66.8,
+      "throughput_fps": 14.97,
+      "peak_ram_mb": 55.0,
+      "accuracy_top1": 0.7194,
+      "accuracy_top5": 0.9064,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_static/regnet_x_400mf_static_int8_ts.pt",
+      "disk_size_mb": 6.043
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:34:34Z"
+  },
+  {
+    "model_name": "mobilenet_v2",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 16.2,
+      "throughput_fps": 61.72,
+      "peak_ram_mb": 130.0,
+      "accuracy_top1": 0.7199,
+      "accuracy_top5": 0.9033,
+      "num_samples_eval": 39286
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2/mobilenet_v2_ts.pt",
+      "disk_size_mb": 13.876
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:10:25Z"
+  },
+  {
+    "model_name": "mobilenet_v2_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 125.4,
+      "throughput_fps": 7.97,
+      "peak_ram_mb": 85.0,
+      "accuracy_top1": 0.7199,
+      "accuracy_top5": 0.9032,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_dynamic/mobilenet_v2_dynamic_int8_ts.pt",
+      "disk_size_mb": 10.231
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:19:42Z"
+  },
+  {
+    "model_name": "mobilenet_v2_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 34.5,
+      "throughput_fps": 28.98,
+      "peak_ram_mb": 75.0,
+      "accuracy_top1": 0.6271,
+      "accuracy_top5": 0.8506,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_qat/mobilenet_v2_qat_int8_ts.pt",
+      "disk_size_mb": 4.012
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:22:01Z"
+  },
+  {
+    "model_name": "mobilenet_v2_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "fbgemm"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 33.1,
+      "throughput_fps": 30.21,
+      "peak_ram_mb": 74.8,
+      "accuracy_top1": 0.5936,
+      "accuracy_top5": 0.823,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_static/mobilenet_v2_static_int8_ts.pt",
+      "disk_size_mb": 4.016
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:24:17Z"
+  },
+  {
+    "model_name": "efficientnet_b2",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 45.6,
+      "throughput_fps": 21.92,
+      "peak_ram_mb": 220.0,
+      "accuracy_top1": 0.7787,
+      "accuracy_top5": 0.938,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2/efficientnet_b2_ts.pt",
+      "disk_size_mb": 35.8
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T15:44:11Z"
+  },
+  {
+    "model_name": "efficientnet_b2_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 380.4,
+      "throughput_fps": 2.62,
+      "peak_ram_mb": 145.0,
+      "accuracy_top1": 0.7785,
+      "accuracy_top5": 0.9381,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_dynamic/efficientnet_b2_dynamic_int8_ts.pt",
+      "disk_size_mb": 31.808
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T16:00:39Z"
+  },
+  {
+    "model_name": "efficientnet_b2_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 195.8,
+      "throughput_fps": 5.1,
+      "peak_ram_mb": 115.0,
+      "accuracy_top1": 0.6395,
+      "accuracy_top5": 0.8567,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_qat/efficientnet_b2_qat_int8_ts.pt",
+      "disk_size_mb": 10.474
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T16:08:49Z"
+  },
+  {
+    "model_name": "efficientnet_b2_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 188.5,
+      "throughput_fps": 5.3,
+      "peak_ram_mb": 110.5,
+      "accuracy_top1": 0.6479834,
+      "accuracy_top5": 0.84976,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_static/efficientnet_b2_static_int8_ts.pt",
+      "disk_size_mb": 10.492
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T16:16:52Z"
+  },
+  {
+    "model_name": "resnet18",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 24.2,
+      "throughput_fps": 41.32,
+      "peak_ram_mb": 210.0,
+      "accuracy_top1": 0.6987,
+      "accuracy_top5": 0.8911,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18/resnet18_ts.pt",
+      "disk_size_mb": 44.757
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:35:07Z"
+  },
+  {
+    "model_name": "resnet18_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 215.4,
+      "throughput_fps": 4.64,
+      "peak_ram_mb": 190.0,
+      "accuracy_top1": 0.6979,
+      "accuracy_top5": 0.8914,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_dynamic/resnet18_dynamic_int8_ts.pt",
+      "disk_size_mb": 43.3
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:43:10Z"
+  },
+  {
+    "model_name": "resnet18_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 102.5,
+      "throughput_fps": 9.75,
+      "peak_ram_mb": 95.0,
+      "accuracy_top1": 0.6628,
+      "accuracy_top5": 0.8711,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_qat/resnet18_qat_int8_ts.pt",
+      "disk_size_mb": 11.363
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:47:53Z"
+  },
+  {
+    "model_name": "resnet18_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 100.2,
+      "throughput_fps": 9.98,
+      "peak_ram_mb": 94.5,
+      "accuracy_top1": 0.6927,
+      "accuracy_top5": 0.8888,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_static/resnet18_static_int8_ts.pt",
+      "disk_size_mb": 11.366
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T18:52:37Z"
+  },
+  {
+    "model_name": "efficientnet_b4",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 112.2,
+      "throughput_fps": 8.91,
+      "peak_ram_mb": 350.0,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4/efficientnet_b4_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "efficientnet_b4_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 850.4,
+      "throughput_fps": 1.17,
+      "peak_ram_mb": 255.0,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_dynamic/efficientnet_b4_int8_dynamicts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "efficientnet_b4_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 460.2,
+      "throughput_fps": 2.17,
+      "peak_ram_mb": 225.5,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_qat/efficientnet_b4_int8_qat_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "efficientnet_b4_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 440.5,
+      "throughput_fps": 2.27,
+      "peak_ram_mb": 220.2,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_static/efficientnet_b4_int8_static_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T16:18:24Z"
+  },
+  {
+    "model_name": "convnext_tiny",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 65.4,
+      "throughput_fps": 15.29,
+      "peak_ram_mb": 450.0,
+      "accuracy_top1": 0.8226,
+      "accuracy_top5": 0.9599,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny/convnext_tiny_ts.pt",
+      "disk_size_mb": 109.378
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T14:13:03Z"
+  },
+  {
+    "model_name": "convnext_tiny_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 480.5,
+      "throughput_fps": 2.08,
+      "peak_ram_mb": 180.2,
+      "accuracy_top1": 0.8216,
+      "accuracy_top5": 0.9592,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_dynamic/convnext_tiny_dynamic_int8_ts.pt",
+      "disk_size_mb": 33.242
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T14:35:42Z"
+  },
+  {
+    "model_name": "convnext_tiny_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 445.2,
+      "throughput_fps": 2.24,
+      "peak_ram_mb": 175.0,
+      "accuracy_top1": 0.7739,
+      "accuracy_top5": 0.9375,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_qat/convnext_tiny_qat_int8_ts.pt",
+      "disk_size_mb": 27.926
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T14:57:46Z"
+  },
+  {
+    "model_name": "convnext_tiny_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 458.1,
+      "throughput_fps": 2.18,
+      "peak_ram_mb": 176.5,
+      "accuracy_top1": 0.7459,
+      "accuracy_top5": 0.9244,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_static/convnext_tiny_static_int8_ts.pt",
+      "disk_size_mb": 28.597
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-06T15:20:25Z"
+  },
+  {
+    "model_name": "convnext_base",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 285.4,
+      "throughput_fps": 3.5,
+      "peak_ram_mb": 1150.0,
+      "accuracy_top1": 0.8406,
+      "accuracy_top5": 0.9687,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base/convnext_base_ts.pt",
+      "disk_size_mb": 338.1
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T12:00:00Z"
+  },
+  {
+    "model_name": "convnext_base_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 2150.2,
+      "throughput_fps": 0.46,
+      "peak_ram_mb": 620.1,
+      "accuracy_top1": 0.8395,
+      "accuracy_top5": 0.9678,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_dynamic/convnext_base_int8_dynamic_ts.pt",
+      "disk_size_mb": 92.5
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T12:10:00Z"
+  },
+  {
+    "model_name": "convnext_base_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 1995.8,
+      "throughput_fps": 0.5,
+      "peak_ram_mb": 612.5,
+      "accuracy_top1": 0.8388,
+      "accuracy_top5": 0.9675,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_qat/convnext_base_int8_qat_ts.pt",
+      "disk_size_mb": 88.7
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T12:30:00Z"
+  },
+  {
+    "model_name": "convnext_base_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 1980.4,
+      "throughput_fps": 0.5,
+      "peak_ram_mb": 610.2,
+      "accuracy_top1": 0.8324,
+      "accuracy_top5": 0.961,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_static/convnext_base_int8_static_ts.pt",
+      "disk_size_mb": 88.7
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T12:20:00Z"
+  },
+  {
+    "model_name": "vit_b_16",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": false,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 450.5,
+      "throughput_fps": 2.22,
+      "peak_ram_mb": 1500.0,
+      "accuracy_top1": 0.8107,
+      "accuracy_top5": 0.9531,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16/vit_b_16_ts.pt",
+      "disk_size_mb": 330.285
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T15:20:00Z"
+  },
+  {
+    "model_name": "vit_b_16_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 1650.5,
+      "throughput_fps": 0.6,
+      "peak_ram_mb": 710.2,
+      "accuracy_top1": 0.8091,
+      "accuracy_top5": 0.952,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_dynamic/vit_b_16_dynamic_int8_ts.pt",
+      "disk_size_mb": 91.423
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T15:25:00Z"
+  },
+  {
+    "model_name": "vit_b_16_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 1420.1,
+      "throughput_fps": 0.7,
+      "peak_ram_mb": 695.0,
+      "accuracy_top1": 0.8042,
+      "accuracy_top5": 0.9489,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_qat/vit_b_16_qat_int8_ts.pt",
+      "disk_size_mb": 86.741
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T15:30:00Z"
+  },
+  {
+    "model_name": "vit_b_16_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "NVIDIA Jetson Nano 4GB",
+      "CPU": {
+        "model": "Quad-Core ARM Cortex-A57",
+        "cores": 4,
+        "base_clock": "1.43 GHz",
+        "max_clock": "1.43 GHz",
+        "architecture": "ARM64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "used": true,
+        "model": "Maxwell GPU",
+        "vram": "4GB (Shared Unified Memory)",
+        "cuda_cores": 128,
+        "tensor_cores": 0,
+        "cuda_version": "",
+        "driver_version": ""
+      },
+      "TPU": {
+        "used": false,
+        "model": "",
+        "performance_tops": 0.0,
+        "version": "",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "4GB",
+        "type": "LPDDR4",
+        "filter": false
+      },
+      "Storage": {
+        "type": "MicroSD",
+        "capacity": "",
+        "speed": ""
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 1380.4,
+      "throughput_fps": 0.72,
+      "peak_ram_mb": 698.2,
+      "accuracy_top1": 0.7964,
+      "accuracy_top5": 0.9431,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_static/vit_b_16_static_int8_ts.pt",
+      "disk_size_mb": 86.752
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-4.9-tegra-aarch64"
+    },
+    "timestamp": "2026-02-15T15:35:00Z"
+  }
+]

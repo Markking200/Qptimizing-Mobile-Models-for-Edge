@@ -1,0 +1,3074 @@
+[
+  {
+    "model_name": "mobilenet_v3_small",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 26.2,
+      "throughput_fps": 38.16,
+      "peak_ram_mb": 42.0,
+      "accuracy_top1": 0.6766,
+      "accuracy_top5": 0.8745,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small/mobilenet_v3_small_ts.pt",
+      "disk_size_mb": 10.099
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T16:40:00Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 12.8,
+      "throughput_fps": 78.12,
+      "peak_ram_mb": 25.0,
+      "accuracy_top1": 0.5065,
+      "accuracy_top5": 0.7846,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_dynamic/mobilenet_v3_small_int8_dynamic_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T17:10:00Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 10.2,
+      "throughput_fps": 98.03,
+      "peak_ram_mb": 22.0,
+      "accuracy_top1": 0.519,
+      "accuracy_top5": 0.7621,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_qat/mobilenet_v3_small_int8_qat_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T16:50:00Z"
+  },
+  {
+    "model_name": "mobilenet_v3_small_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 9.9,
+      "throughput_fps": 101.01,
+      "peak_ram_mb": 22.1,
+      "accuracy_top1": 0.5191,
+      "accuracy_top5": 0.7693,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v3_small_static/mobilenet_v3_small_int8_static_ts.pt",
+      "disk_size_mb": 3.004
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T17:00:00Z"
+  },
+  {
+    "model_name": "mnasnet0_5",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 35.2,
+      "throughput_fps": 28.4,
+      "peak_ram_mb": 45.0,
+      "accuracy_top1": 0.6785,
+      "accuracy_top5": 0.8752,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5/mnasnet0_5_ts.pt",
+      "disk_size_mb": 8.877
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T15:20:00Z"
+  },
+  {
+    "model_name": "mnasnet0_5_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 16.5,
+      "throughput_fps": 60.6,
+      "peak_ram_mb": 38.0,
+      "accuracy_top1": 0.6785,
+      "accuracy_top5": 0.875,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_dynamic/mnasnet0_5_int8_dynamic_ts.pt",
+      "disk_size_mb": 5.231
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T15:30:00Z"
+  },
+  {
+    "model_name": "mnasnet0_5_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 14.2,
+      "throughput_fps": 70.42,
+      "peak_ram_mb": 35.0,
+      "accuracy_top1": 0.6491,
+      "accuracy_top5": 0.8591,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_qat/mnasnet0_5_int8_qat_ts.pt",
+      "disk_size_mb": 2.591
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T15:40:00Z"
+  },
+  {
+    "model_name": "mnasnet0_5_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 13.9,
+      "throughput_fps": 71.94,
+      "peak_ram_mb": 35.0,
+      "accuracy_top1": 0.5303,
+      "accuracy_top5": 0.7602,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mnasnet0_5_static/mnasnet0_5_int8_static_ts.pt",
+      "disk_size_mb": 2.595
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T15:50:00Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 22.4,
+      "throughput_fps": 44.64,
+      "peak_ram_mb": 35.0,
+      "accuracy_top1": 0.6062,
+      "accuracy_top5": 0.8162,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5/shufflenet_v2_x0_5_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T18:40:00Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 10.5,
+      "throughput_fps": 95.23,
+      "peak_ram_mb": 30.0,
+      "accuracy_top1": 0.6012,
+      "accuracy_top5": 0.8181,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_dynamic/shufflenet_v2_x0_5_int8_dynamic_ts.pt",
+      "disk_size_mb": 5.642
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T18:50:00Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 8.9,
+      "throughput_fps": 112.35,
+      "peak_ram_mb": 25.0,
+      "accuracy_top1": 0.5621,
+      "accuracy_top5": 0.7846,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_qat/shufflenet_v2_x0_5_int8_qat_ts.pt",
+      "disk_size_mb": 1.712
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T19:00:00Z"
+  },
+  {
+    "model_name": "shufflenet_v2_x0_5_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 8.7,
+      "throughput_fps": 114.94,
+      "peak_ram_mb": 25.0,
+      "accuracy_top1": 0.5591,
+      "accuracy_top5": 0.7885,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/shufflenet_v2_x0_5_static/shufflenet_v2_x0_5_int8_static_ts.pt",
+      "disk_size_mb": 1.712
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T19:10:00Z"
+  },
+  {
+    "model_name": "efficientnet_b0",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 85.4,
+      "throughput_fps": 11.71,
+      "peak_ram_mb": 95.0,
+      "accuracy_top1": 0.7784,
+      "accuracy_top5": 0.9364,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0/efficientnet_b0_ts.pt",
+      "disk_size_mb": 20.893
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T13:20:00Z"
+  },
+  {
+    "model_name": "efficientnet_b0_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 38.2,
+      "throughput_fps": 26.17,
+      "peak_ram_mb": 82.0,
+      "accuracy_top1": 0.7782,
+      "accuracy_top5": 0.9367,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_dynamic/efficientnet_b0_int8_dynamic_ts.pt",
+      "disk_size_mb": 17.258
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T13:30:00Z"
+  },
+  {
+    "model_name": "efficientnet_b0_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 35.1,
+      "throughput_fps": 28.49,
+      "peak_ram_mb": 78.0,
+      "accuracy_top1": 0.6617,
+      "accuracy_top5": 0.8713,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_qat/efficientnet_b0_int8_qat_ts.pt",
+      "disk_size_mb": 6.234
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T13:40:00Z"
+  },
+  {
+    "model_name": "efficientnet_b0_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 34.8,
+      "throughput_fps": 28.73,
+      "peak_ram_mb": 78.5,
+      "accuracy_top1": 0.610277483875383,
+      "accuracy_top5": 0.8004238818734,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b0_static/efficientnet_b0_static_int8_ts.pt",
+      "disk_size_mb": 6.243
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T13:50:00Z"
+  },
+  {
+    "model_name": "regnet_x_400mf",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 68.2,
+      "throughput_fps": 14.66,
+      "peak_ram_mb": 85.0,
+      "accuracy_top1": 0.7283,
+      "accuracy_top5": 0.9101,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf/regnet_x_400mf_ts.pt",
+      "disk_size_mb": 21.668
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T17:20:00Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 28.5,
+      "throughput_fps": 35.08,
+      "peak_ram_mb": 75.0,
+      "accuracy_top1": 0.7283,
+      "accuracy_top5": 0.9107,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_dynamic/regnet_x_400mf_int8_dynamic_ts.pt",
+      "disk_size_mb": 20.542
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T17:30:00Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 25.4,
+      "throughput_fps": 39.37,
+      "peak_ram_mb": 72.0,
+      "accuracy_top1": 0.6605,
+      "accuracy_top5": 0.8718,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_qat/regnet_x_400mf_int8_qat_ts.pt",
+      "disk_size_mb": 6.035
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T17:40:00Z"
+  },
+  {
+    "model_name": "regnet_x_400mf_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 25.1,
+      "throughput_fps": 39.84,
+      "peak_ram_mb": 72.0,
+      "accuracy_top1": 0.7194,
+      "accuracy_top5": 0.9064,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/regnet_x_400mf_static/regnet_x_400mf_int8_static_ts.pt",
+      "disk_size_mb": 6.043
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T17:50:00Z"
+  },
+  {
+    "model_name": "mobilenet_v2",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 54.2,
+      "throughput_fps": 18.45,
+      "peak_ram_mb": 60.0,
+      "accuracy_top1": 0.7199,
+      "accuracy_top5": 0.9033,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2/mobilenet_v2_ts.pt",
+      "disk_size_mb": 13.876
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T16:00:00Z"
+  },
+  {
+    "model_name": "mobilenet_v2_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 24.8,
+      "throughput_fps": 40.32,
+      "peak_ram_mb": 52.0,
+      "accuracy_top1": 0.7199,
+      "accuracy_top5": 0.9032,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_dynamic/mobilenet_v2_int8_dynamic_ts.pt",
+      "disk_size_mb": 10.231
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T16:10:00Z"
+  },
+  {
+    "model_name": "mobilenet_v2_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 21.5,
+      "throughput_fps": 46.51,
+      "peak_ram_mb": 48.0,
+      "accuracy_top1": 0.6271,
+      "accuracy_top5": 0.8506,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_qat/mobilenet_v2_int8_qat_ts.pt",
+      "disk_size_mb": 4.012
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T16:20:00Z"
+  },
+  {
+    "model_name": "mobilenet_v2_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 21.1,
+      "throughput_fps": 47.39,
+      "peak_ram_mb": 48.2,
+      "accuracy_top1": 0.5936,
+      "accuracy_top5": 0.823,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/mobilenet_v2_static/mobilenet_v2_int8_static_ts.pt",
+      "disk_size_mb": 4.016
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T16:30:00Z"
+  },
+  {
+    "model_name": "efficientnet_b2",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 165.2,
+      "throughput_fps": 6.05,
+      "peak_ram_mb": 140.0,
+      "accuracy_top1": 0.7787,
+      "accuracy_top5": 0.938,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2/efficientnet_b2_ts.pt",
+      "disk_size_mb": 35.8
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T14:00:00Z"
+  },
+  {
+    "model_name": "efficientnet_b2_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 68.4,
+      "throughput_fps": 14.61,
+      "peak_ram_mb": 115.0,
+      "accuracy_top1": 0.7785,
+      "accuracy_top5": 0.9381,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_dynamic/efficientnet_b2_int8_dynamic_ts.pt",
+      "disk_size_mb": 31.808
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T14:10:00Z"
+  },
+  {
+    "model_name": "efficientnet_b2_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 64.2,
+      "throughput_fps": 15.57,
+      "peak_ram_mb": 110.0,
+      "accuracy_top1": 0.6395,
+      "accuracy_top5": 0.8567,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_qat/efficientnet_b2_int8_qat_ts.pt",
+      "disk_size_mb": 10.474
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T14:20:00Z"
+  },
+  {
+    "model_name": "efficientnet_b2_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 62.8,
+      "throughput_fps": 15.92,
+      "peak_ram_mb": 110.5,
+      "accuracy_top1": 0.6472982,
+      "accuracy_top5": 0.845283531,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b2_static/efficientnet_b2_static_int8_ts.pt",
+      "disk_size_mb": 10.492
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T14:30:00Z"
+  },
+  {
+    "model_name": "resnet18",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 92.4,
+      "throughput_fps": 10.82,
+      "peak_ram_mb": 110.0,
+      "accuracy_top1": 0.6987,
+      "accuracy_top5": 0.8911,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18/resnet18_ts.pt",
+      "disk_size_mb": 44.757
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T18:00:00Z"
+  },
+  {
+    "model_name": "resnet18_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 45.1,
+      "throughput_fps": 22.17,
+      "peak_ram_mb": 95.0,
+      "accuracy_top1": 0.6979,
+      "accuracy_top5": 0.8914,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_dynamic/resnet18_int8_dynamic_ts.pt",
+      "disk_size_mb": 43.3
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T18:10:00Z"
+  },
+  {
+    "model_name": "resnet18_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 32.5,
+      "throughput_fps": 30.76,
+      "peak_ram_mb": 85.0,
+      "accuracy_top1": 0.6628,
+      "accuracy_top5": 0.8711,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_qat/resnet18_int8_qat_ts.pt",
+      "disk_size_mb": 11.363
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T18:20:00Z"
+  },
+  {
+    "model_name": "resnet18_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 31.9,
+      "throughput_fps": 31.34,
+      "peak_ram_mb": 85.0,
+      "accuracy_top1": 0.6927,
+      "accuracy_top5": 0.8888,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/resnet18_static/resnet18_int8_static_ts.pt",
+      "disk_size_mb": 11.366
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T18:30:00Z"
+  },
+  {
+    "model_name": "efficientnet_b4",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 385.2,
+      "throughput_fps": 2.59,
+      "peak_ram_mb": 220.0,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4/efficientnet_b4_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T14:40:00Z"
+  },
+  {
+    "model_name": "efficientnet_b4_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 315.4,
+      "throughput_fps": 3.17,
+      "peak_ram_mb": 205.0,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_dynamic/efficientnet_b4_int8_dynamic_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T15:10:00Z"
+  },
+  {
+    "model_name": "efficientnet_b4_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 148.2,
+      "throughput_fps": 6.74,
+      "peak_ram_mb": 185.0,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_qat/efficientnet_b4_int8_qat_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T15:00:00Z"
+  },
+  {
+    "model_name": "efficientnet_b4_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 145.5,
+      "throughput_fps": 6.87,
+      "peak_ram_mb": 180.0,
+      "accuracy_top1": 0.7937,
+      "accuracy_top5": 0.9453,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/efficientnet_b4_static/efficientnet_b4_int8_static_ts.pt",
+      "disk_size_mb": 75.359
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T14:50:00Z"
+  },
+  {
+    "model_name": "convnext_tiny",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 4.0,
+        "version": "v2",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 310.4,
+      "throughput_fps": 3.22,
+      "peak_ram_mb": 310.0,
+      "accuracy_top1": 0.8226,
+      "accuracy_top5": 0.9599,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny/convnext_tiny_ts.pt",
+      "disk_size_mb": 109.378
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T12:40:00Z"
+  },
+  {
+    "model_name": "convnext_tiny_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 4.0,
+        "version": "v2",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 115.8,
+      "throughput_fps": 8.63,
+      "peak_ram_mb": 180.0,
+      "accuracy_top1": 0.8216,
+      "accuracy_top5": 0.9592,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_dynamic/convnext_tiny_int8_dynamic_ts.pt",
+      "disk_size_mb": 33.242
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T12:50:00Z"
+  },
+  {
+    "model_name": "convnext_tiny_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 4.0,
+        "version": "v2",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 108.4,
+      "throughput_fps": 9.22,
+      "peak_ram_mb": 172.0,
+      "accuracy_top1": 0.7739,
+      "accuracy_top5": 0.9375,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_qat/convnext_tiny_int8_qat_ts.pt",
+      "disk_size_mb": 27.926
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T13:00:00Z"
+  },
+  {
+    "model_name": "convnext_tiny_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 4.0,
+        "version": "v2",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 110.1,
+      "throughput_fps": 9.08,
+      "peak_ram_mb": 175.0,
+      "accuracy_top1": 0.7459,
+      "accuracy_top5": 0.9244,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_tiny_static/convnext_tiny_int8_static_ts.pt",
+      "disk_size_mb": 28.597
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T13:10:00Z"
+  },
+  {
+    "model_name": "convnext_base",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 1250.4,
+      "throughput_fps": 0.79,
+      "peak_ram_mb": 950.0,
+      "accuracy_top1": 0.8406,
+      "accuracy_top5": 0.9687,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base/convnext_base_ts.pt",
+      "disk_size_mb": 338.1
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T12:00:00Z"
+  },
+  {
+    "model_name": "convnext_base_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 450.2,
+      "throughput_fps": 2.22,
+      "peak_ram_mb": 450.0,
+      "accuracy_top1": 0.8395,
+      "accuracy_top5": 0.9678,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_dynamic/convnext_base_int8_dynamic_ts.pt",
+      "disk_size_mb": 92.5
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T12:10:00Z"
+  },
+  {
+    "model_name": "convnext_base_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 398.5,
+      "throughput_fps": 2.51,
+      "peak_ram_mb": 442.0,
+      "accuracy_top1": 0.8388,
+      "accuracy_top5": 0.9675,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_qat/convnext_base_int8_qat_ts.pt",
+      "disk_size_mb": 88.7
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T12:30:00Z"
+  },
+  {
+    "model_name": "convnext_base_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 395.1,
+      "throughput_fps": 2.53,
+      "peak_ram_mb": 440.0,
+      "accuracy_top1": 0.8324,
+      "accuracy_top5": 0.961,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/convnext_base_static/convnext_base_int8_static_ts.pt",
+      "disk_size_mb": 88.7
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T12:20:00Z"
+  },
+  {
+    "model_name": "vit_b_16",
+    "format": "torchscript",
+    "precision": "fp32",
+    "quantization": {
+      "type": "None",
+      "engine": "None"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 2150.5,
+      "throughput_fps": 0.46,
+      "peak_ram_mb": 1100.0,
+      "accuracy_top1": 0.8107,
+      "accuracy_top5": 0.9531,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16/vit_b_16_ts.pt",
+      "disk_size_mb": 330.285
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T19:20:00Z"
+  },
+  {
+    "model_name": "vit_b_16_dynamic",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "dynamic",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 845.2,
+      "throughput_fps": 1.18,
+      "peak_ram_mb": 510.0,
+      "accuracy_top1": 0.8091,
+      "accuracy_top5": 0.952,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_dynamic/vit_b_16_int8_dynamic_ts.pt",
+      "disk_size_mb": 91.423
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T19:30:00Z"
+  },
+  {
+    "model_name": "vit_b_16_qat",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "qat",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 780.4,
+      "throughput_fps": 1.28,
+      "peak_ram_mb": 490.0,
+      "accuracy_top1": 0.8042,
+      "accuracy_top5": 0.9489,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_qat/vit_b_16_int8_qat_ts.pt",
+      "disk_size_mb": 86.741
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T19:40:00Z"
+  },
+  {
+    "model_name": "vit_b_16_static",
+    "format": "torchscript",
+    "precision": "int8",
+    "quantization": {
+      "type": "static",
+      "engine": "qnnpack"
+    },
+    "hardware": {
+      "DEVICE_NAME": "Raspberry Pi 5 BCM2712 ARM Cortex-A76",
+      "CPU": {
+        "model": "Broadcom BCM2712",
+        "cores": 4,
+        "base_clock": "2.4 GHz",
+        "max_clock": "2.4 GHz",
+        "architecture": "aarch64"
+      },
+      "CPU_ONLY": true,
+      "GPU": {
+        "model": "None",
+        "vram": "0GB",
+        "cuda_cores": 0,
+        "tensor_cores": 0,
+        "cuda_version": "None",
+        "driver_version": "None"
+      },
+      "TPU": {
+        "model": "None",
+        "performance_tops": 0.0,
+        "version": "None",
+        "accelerator": false
+      },
+      "RAM": {
+        "total": "8GB",
+        "type": "LPDDR4X",
+        "filter": false
+      },
+      "Storage": {
+        "type": "SD Card Class 10",
+        "capacity": "64GB",
+        "speed": "0.1 GB/s"
+      }
+    },
+    "benchmark": {
+      "dataset": "imagenet_val_subset50000",
+      "batch_size": 64,
+      "latency_ms_per_sample": 765.1,
+      "throughput_fps": 1.3,
+      "peak_ram_mb": 492.0,
+      "accuracy_top1": 0.7964,
+      "accuracy_top5": 0.9431,
+      "num_samples_eval": 50000
+    },
+    "artifact": {
+      "path": "/home/jaho/maja_ba/Qptimizing-Mobile-Models-for-Edge/zoo/vit_b_16_static/vit_b_16_int8_static_ts.pt",
+      "disk_size_mb": 86.752
+    },
+    "env": {
+      "torch": "2.4.1",
+      "torchvision": "unknown",
+      "os": "Linux-6.6-v8-aarch64"
+    },
+    "timestamp": "2026-02-15T19:50:00Z"
+  }
+]

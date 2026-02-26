@@ -36,7 +36,7 @@ RESIZE_SHORTER = 256
 CROP_SIZE = 224
 SPLIT = "validation"                         # 50k val
 SUBSET = None                                # z.B. "validation[:5000]" für schnellen Test
-MAX_SAMPLES = 50                        # number of samples to eval (total will be MAX_SAMPLES * NUM_WORKERS if NUM_WORKERS>0)
+MAX_SAMPLES = 1000                        # number of samples to eval (total will be MAX_SAMPLES * NUM_WORKERS if NUM_WORKERS>0)
 MODEL_PATH = "../modelzoo/"
 
 
@@ -114,6 +114,14 @@ def main(ctx: Context = None):
     mod_reg = ctx.MODEL_REGISTRY
     logger = ctx.logger
 
+    if path is None:
+        path = MODEL_PATH
+
+    # ALLOWED_MODELS = ["mobilenet_v3_small", "mnasnet0_5", "shufflenet_v2_x0_5", "mobilenet_v2", "regnet_x_400mf", "efficientnet_b0", "efficientnet_b2", "regnet_y_1_6gf", "resnet18", "efficientnet_b4", "regnet_x_3_2gf", "convnext_tiny","ConvNeXt_Base","vit_b_16"]
+    # 
+    ALLOWED_MODELS = ["mobilenet_v3_small", "mnasnet0_5", "shufflenet_v2_x0_5", "mobilenet_v2", "regnet_x_400mf", "regnet_y_1_6gf", "resnet18", "regnet_x_3_2gf","ConvNeXt_Base","vit_b_16"]	
+
+
     if all == False:
         if path is None:
             logger.error("Please provide model directory path using --modeldir")
@@ -130,21 +138,16 @@ def main(ctx: Context = None):
         benchmark(pt_path, samplesize,logger,logpath)
     
     if all == True:
-        root = Path(MODEL_PATH).expanduser().resolve()
+        root = Path(path).expanduser().resolve()
         for model_dir in sorted(p for p in root.iterdir() if p.is_dir()):
             model_name = model_dir.name
-
-            # optional: nur Ordner berücksichtigen, die auch metadata haben
-            meta_path = model_dir / "metadata.json"  # oder "meta.json" falls so heißt
-            # if not meta_path.exists():
-            #     logger.warning(f"Kein metadata.json in {model_dir}, überspringe...")
-            #     continue
+            
+            # Filtern der Modelle
+            if not any(model_name.startswith(allowed) for allowed in ALLOWED_MODELS):
+                continue
 
             # TorchScript suchen, das NICHT "dict" im Namen hat
-            pt_path = next(
-                (p for p in model_dir.rglob("*.pt") if "dict" not in p.name.lower() and "state" not in p.name.lower()),
-                None
-            )
+            pt_path = next((p for p in model_dir.rglob("*.pt") if "dict" not in p.name.lower() and "state" not in p.name.lower()), None)
 
             if pt_path is None:
                 logger.error(f"Keine passende .pt Datei (ohne 'dict') in {model_dir} gefunden, überspringe...")
@@ -165,6 +168,7 @@ def benchmark(path, size,logger,logp):
 
     path_str = str(path.resolve())
 
+
     use_cuda = torch.cuda.is_available()
     device = torch.device("cuda" if use_cuda else "cpu")
 
@@ -183,10 +187,10 @@ def benchmark(path, size,logger,logp):
     logger.info(f"Loading ImageNet-1k split from Hugging Face: {split_str}")
 
 
-    root = Path("../data/hf_try1")
-    files = sorted(str(p) for p in (root / "data").glob("validation-*.parquet"))
+    root = Path("/home/marceldavis/University/BA/FirstZoo/data/data") #     root = Path("../third_prot/data/hf_try1")
+    files = sorted(str(p) for p in (root / "").glob("validation-*.parquet"))
 
-    hf_ds = load_dataset("parquet", data_files=files, split="train") 
+    hf_ds = load_dataset("parquet", data_files=files, split="train")#,cache_dir="/home/marceldavis/University/BA/FirstZoo/data/huggingfaceval") 
     #hf_ds = load_dataset("imagenet-1k", split=split_str,streaming=True)#,cache_dir="/home/marceldavis/University/BA/FirstZoo/data/huggingfaceval")
     #n_samples = len(hf_ds)
     #print(f"[INFO] Dataset size: {n_samples} images")
@@ -321,13 +325,39 @@ def benchmark(path, size,logger,logp):
         "quantization": quant_block if precision != "fp32" else {"type": "None", "engine": "None"},
 
         "hardware": {
-            "profile": "local_machine",
-            "arch": _platform.machine(),
-            "cpu_only": True if "int8" in path_str.lower() else False, # can the model be run on CPU only?
-            "has_cuda": torch.cuda.is_available(), #has the system a CUDA-capable GPU?
-            "used_cuda": (device.type == "cuda"), #was the model run on GPU? opposite of cpu_only
-            "device_name": "unknown",
-            "backend": ("cuda" if device.type == "cuda" else "cpu"),
+            "DEVICE_NAME": "Notebook",
+            "CPU": {
+                "model": "Intel Core i7-12700H",
+                "cores": 20,
+                "base_clock": "2.3 GHz",
+                "max_clock": "4.7 GHz",
+                "architecture": "x86_64"
+            },
+            "CPU_ONLY": False,
+            "GPU": {
+                "model": "NVIDIA RTX 3070",
+                "vram": "8GB",              
+                "cuda_cores": 16384,            
+                "tensor_cores": 512, #0 if not supported
+                "cuda_version": "11.4",
+                "driver_version": "470.42.01",
+            },
+            "TPU": {
+                "model": "Edge TPU",
+                "performance_tops": 4.0,
+                "version": "v2",
+                "accelerator": False,
+            },
+            "RAM": {
+                "total": "16GB",
+                "type": "DDR4",
+                "filter": False
+            },
+            "Storage": {
+                "type": "SSD",
+                "capacity": "1000GB",
+                "speed": "3.0 GB/s"
+            }
         },
 
         "benchmark": {

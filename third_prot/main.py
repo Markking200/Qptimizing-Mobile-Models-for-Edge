@@ -2,6 +2,7 @@ import argparse
 import logging
 from pathlib import Path
 import json
+import numpy as np
 
 from download_model import cmd_download
 from dynamic_quant import dynamic_quantize
@@ -11,6 +12,7 @@ from context import Context
 from download_model import cmd_infer
 import sys
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]  # FirstZoo/
 sys.path.insert(0, str(ROOT))
@@ -186,169 +188,366 @@ MODEL_REGISTRY: Dict[str, Tuple[Callable[..., torch.nn.Module], str, str, str]] 
 # }
 
 
-def recomStart(ctx: Context, args: argparse.Namespace):
+def recomStart(ctx: object, args: argparse.Namespace):
+    """
+    Recommendation Engine für Edge AI Modelle.
+    Verwendet Hardware-Aware Matching, Constraint Filtering und TOPSIS Scoring.
+    """
 
     logger.info("Starting recommendation process based on user preferences.")
     logger.info("="*80)
 
     path = Path(args.inputfile).expanduser().resolve()
 
-    # load json file
+    # 1. Input Daten laden
     logger.info(f"Loading input data from {path}...")
     with path.open("r", encoding="utf-8") as f:
         inputdata = json.load(f)
 
     logger.info("Input data loaded successfully.")
+    
+    # Extrahiere Basis-Präferenzen für Logging und Filter
+    hw_input = inputdata["hardware"]
+    model_input = inputdata["model"]
+    metrics_input = inputdata["metrics"]
+    constraints_input = inputdata.get("constraints", {}) # Fallback falls leer
+    
+    logger.info("Preferences extracted.")
+    logger.info(f"Target Device: {hw_input.get('DEVICE_NAME', 'Unknown')}")
+    logger.info(f"Constraints: {constraints_input}")
     logger.info("="*80)
 
-    # print(type(inputdata))
-    # for key,value in inputdata.items():
-    #     print(f"{key} : {value}")
-    modelPreference = inputdata["model"]["name"]
-    quantizationPreference = inputdata["model"]["quantization"]
-    device = inputdata["hardware"]["DEVICE_NAME"]
-    cpu = inputdata["hardware"]["CPU"]["model"]
-    cpuOnly = inputdata["hardware"]["CPU_ONLY"]
-    architecture = inputdata["hardware"]["CPU"]["architecture"]
-    precisionPref = inputdata["model"]["precision"]
-    gpuPref = inputdata["hardware"]["GPU"]["model"]
-
-    logger.info("Preferences extracted: ")
-    logger.info(f"Model Preference: {modelPreference}")
-    logger.info(f"Quantization Preference: {quantizationPreference}")
-    logger.info(f"Device: {device}")
-    logger.info(f"CPU Model: {cpu}, CPU Only: {cpuOnly}, Architecture: {architecture}")
-    logger.info(f"Precision Preference: {precisionPref}, GPU Preference: {gpuPref}")
-    logger.info("="*80)
-  
-
+    # 2. Benchmark Datenbank laden
     logger.info("Loading model benchmark database...")
-
-    with open("utility_files/modelbenchmark_db.json","r", encoding="utf-8") as f:
+    db_path = Path("utility_files/modelbenchmark_db.json") # Pfad ggf. anpassen utility_files/modelbenchmark_db.json     /home/marceldavis/University/BA/FirstZoo/third_prot/utility_files/4_proof_of_concept_bench.json
+    with db_path.open("r", encoding="utf-8") as f:
         benchDB = json.load(f)
 
-    logger.info(f"Loaded {len(benchDB)} models from benchmark database.")
+    logger.info(f"Loaded {len(benchDB)} entries from benchmark database.")
     logger.info("="*80)
 
-    def filter_by_precision(models, precision):
-        logger.debug(f"Filtering models by precision: {precision}")
-        return [
-            model for model in models
-            if (model["precision"].find(precision) != -1)]
+    # --- HILFSFUNKTIONEN ---
 
-    def filter_by_cpuOnly(models, cpuOnly):
-        logger.debug(f"Filtering models by CPU only preference: {cpuOnly}")
-        return [
-            model for model in models 
-            if model["hardware"]["cpu_only"] == cpuOnly]
+    def parse_numeric(val):
+        """Extrahiert Zahlen aus Strings wie '4.7 GHz', '16GB', '20'."""
+        if isinstance(val, (int, float)):
+            return float(val)
+        if not val or val == "None":
+            return 0.0
+        # Entfernt alles außer Ziffern und Dezimalpunkt
+        clean = re.sub(r'[^\d.]', '', str(val))
+        try:
+            return float(clean)
+        except ValueError:
+            return 0.0
 
-    def filter_by_gpu(models, gpu_model):
-        logger.debug(f"Filtering models by GPU preference: {gpu_model}")
-        return [model for model in models if model["hardware"]["GPU"]["model"] == gpu_model or model["hardware"]["GPU"]["model"] == "None"]
+    def calculate_ratio_score(val_user, val_bench):
+        """
+        Berechnet, wie nah zwei numerische Werte beieinander liegen (0.0 bis 1.0).
+        1.0 = Exakter Match.
+        """
+        v_u = parse_numeric(val_user)
+        v_b = parse_numeric(val_bench)
+        
+        if v_u == 0 or v_b == 0:
+            return 0.0
+            
+        # Verhältnis berechnen (kleiner / großer Wert)
+        return min(v_u, v_b) / max(v_u, v_b)
+
+    # --- HAUPTFUNKTION FÜR SIMILARITY ---
+
+    def calculate_hardware_similarity(user_hw, bench_hw):
+        """
+        Berechnet einen detaillierten Ähnlichkeits-Score basierend auf Specs.
+        Berücksichtigt CPU (Cores, Clock), GPU (VRAM, Cores) und TPU (TOPS).
+        """
+        score = 0.0
+        
+        # 1. Architektur Check (Fundament)
+        # Wenn Architektur nicht passt (x86 vs ARM), ist Vergleich fast sinnlos
+        user_arch = user_hw["CPU"].get("architecture", "").lower()
+        bench_arch = bench_hw["CPU"].get("architecture", bench_hw.get("arch", "")).lower()
+        
+        if user_arch and bench_arch and user_arch == bench_arch:
+            score += 10
+        elif user_arch in bench_arch or bench_arch in user_arch:
+            score += 5
+            
+        # --- ENTSCHEIDUNG: WELCHER BESCHLEUNIGER WIRD VERGLICHEN? ---
+        
+        # Logik: Wir vergleichen nur die Komponente, die für die Inferenz genutzt wird.
+        
+        # Prüfen was der User will
+        user_wants_gpu = (not user_hw.get("CPU_ONLY", False)) and (not user_hw["GPU"].get("filter", False))
+        user_wants_tpu = user_hw["TPU"].get("filter", False) # Angenommen TPU filter=True heißt "Ich will TPU"
+        
+        # Prüfen was der Benchmark genutzt hat
+        # Fallback auf alte Struktur falls neue Keys fehlen
+        bench_used_cuda = bench_hw["GPU"].get("cuda_cores", 0) > 0 or bench_hw.get("used_cuda", False)
+        bench_used_tpu = bench_hw["TPU"].get("accelerator", False) or bench_hw.get("device_name", "").lower().find("tpu") != -1
+        bench_cpu_only = not bench_used_cuda and not bench_used_tpu
+
+        # --- VERGLEICHSLOGIK ---
+
+        # A. GPU VERGLEICH (Gewicht: Hoch)
+        if user_wants_gpu and bench_used_cuda:
+            score += 30 # Basis-Match: Beide nutzen GPU
+            
+            u_gpu = user_hw["GPU"]
+            b_gpu = bench_hw["GPU"]
+            
+            # 1. VRAM Match (Wichtigster Faktor für Machbarkeit)
+            # Wir nehmen 8GB User vs 8GB Bench -> Score 1.0
+            vram_sim = calculate_ratio_score(u_gpu.get("vram"), b_gpu.get("vram"))
+            score += 20 * vram_sim
+            
+            # 2. Compute Power (CUDA Cores)
+            cuda_sim = calculate_ratio_score(u_gpu.get("cuda_cores"), b_gpu.get("cuda_cores"))
+            score += 15 * cuda_sim
+            
+            # 3. AI Power (Tensor Cores) - Falls vorhanden
+            tensor_sim = calculate_ratio_score(u_gpu.get("tensor_cores"), b_gpu.get("tensor_cores"))
+            score += 10 * tensor_sim
+
+        # B. TPU VERGLEICH
+        elif user_wants_tpu and bench_used_tpu:
+            score += 40 # Basis-Match
+            
+            u_tpu = user_hw["TPU"]
+            b_tpu = bench_hw["TPU"]
+            
+            # TOPS Vergleich (Trillion Operations Per Second)
+            tops_sim = calculate_ratio_score(u_tpu.get("performance_tops"), b_tpu.get("performance_tops"))
+            score += 35 * tops_sim
+
+        # C. CPU VERGLEICH (Fallback oder explizit gewünscht)
+        # Wir vergleichen CPU Specs IMMER leicht (als System-Basis), 
+        # aber gewichten sie HOCH wenn CPU_ONLY genutzt wird.
+        else:
+            # Fall: Beide sind CPU-Only oder Mismatch (User GPU vs Bench CPU)
+            cpu_weight_factor = 1.0
+            
+            if (not user_wants_gpu) and bench_cpu_only:
+                score += 30 # Basis-Match: Beide CPU Only
+                cpu_weight_factor = 2.0 # CPU Specs sind jetzt doppelt wichtig
+            
+            u_cpu = user_hw["CPU"]
+            b_cpu = bench_hw["CPU"]
+            
+            # 1. Core Count
+            cores_sim = calculate_ratio_score(u_cpu.get("cores"), b_cpu.get("cores"))
+            score += (10 * cpu_weight_factor) * cores_sim
+            
+            # 2. Clock Speed (Max Clock)
+            clock_sim = calculate_ratio_score(u_cpu.get("max_clock"), b_cpu.get("max_clock"))
+            score += (10 * cpu_weight_factor) * clock_sim
+
+        return score
+
+    def select_best_benchmarks(bench_db, user_hw):
+        """
+        Gruppiert Benchmarks nach Modell und wählt pro Modell den Eintrag,
+        der der User-Hardware am ähnlichsten ist.
+        """
+        grouped = {}
+        for entry in bench_db:
+            name = entry["model_name"]
+            if name not in grouped:
+                grouped[name] = []
+            grouped[name].append(entry)
+        
+        selected = []
+        for name, entries in grouped.items():
+            best_entry = None
+            best_score = -1
+            
+            for entry in entries:
+                sim_score = calculate_hardware_similarity(user_hw, entry["hardware"])
+                if sim_score > best_score:
+                    best_score = sim_score
+                    best_entry = entry
+            
+            if best_entry:
+                # Metadaten hinzufügen für Debugging
+                best_entry["_similarity_score"] = best_score
+                selected.append(best_entry)
+                logger.debug(f"Selected benchmark for '{name}' with hardware similarity: {best_score}")
+        
+        return selected
+
+    def check_constraints(model, constraints):
+        """
+        Prüft Hard-Constraints. Gibt False zurück, wenn Constraint verletzt wird.
+        """
+        bench = model["benchmark"]
+        artifact = model["artifact"]
+        
+        # 1. Accuracy (Min)
+        if "accuracy" in constraints and constraints["accuracy"] is not None:
+            # Achtung: Benchmark ist oft 0.0-1.0, User Input oft 0-100. Normalisieren.
+            acc_val = bench["accuracy_top1"]
+            if acc_val <= 1.0: acc_val *= 100 # Skalieren auf Prozent
+            if acc_val < float(constraints["accuracy"]):
+                return False, f"Accuracy too low ({acc_val:.2f} < {constraints['accuracy']})"
+
+        # 2. Latency (Max)
+        if "latency" in constraints and constraints["latency"] is not None:
+            if bench["latency_ms_per_sample"] > float(constraints["latency"]):
+                return False, f"Latency too high ({bench['latency_ms_per_sample']:.2f} > {constraints['latency']})"
+
+        # 3. Throughput (Min)
+        if "throughput" in constraints and constraints["throughput"] is not None:
+            if bench["throughput_fps"] < float(constraints["throughput"]):
+                return False, f"Throughput too low ({bench['throughput_fps']:.2f} < {constraints['throughput']})"
+
+        # 4. Storage (Max) - Optional
+        if "storage" in constraints and constraints["storage"] is not None:
+             # Annahme: Constraint ist in MB oder GB? Gehen wir von MB aus passend zur DB
+             # Falls Input z.B. 1 (GB) ist und DB 100 (MB), muss man aufpassen.
+             # Hier Annahme: Constraint Einheit = Benchmark Einheit (MB)
+             if artifact["disk_size_mb"] > float(constraints["storage"]):
+                 return False, f"Model too large ({artifact['disk_size_mb']:.2f} > {constraints['storage']})"
+                 
+        return True, "OK"
+
+    # --- HAUPTABLAUF ---
+
+    # SCHRITT 1: Hardware Matching
+    # Wir filtern die Datenbank nicht sofort, sondern suchen erst die passenden Benchmarks
+    logger.info("Step 1: Matching benchmarks to user hardware...")
+    matched_models = select_best_benchmarks(benchDB, hw_input)
+    logger.info(f"Selected {len(matched_models)} best-matching benchmark entries.")
+
+
+    # SCHRITT 2: Basis-Filter (Input Specs)
+    logger.info("Step 2: Applying basic model filters...")
+    filtered_list = matched_models
     
-    def filter_by_model(models, givenMod):
-        logger.debug(f"Filtering models by model name: {givenMod}")
-        return [
-            model for model in models 
-            if givenMod != "None" and model["model_name"] == givenMod]
+    # Filter: Precision
+    if model_input.get("precision"):
+        filtered_list = [m for m in filtered_list if model_input["precision"] in m["precision"]]
     
-    def filter_by_quantization (models,quant):
-        logger.debug(f"Filtering models by quantization type: {quant}")
-        return [
-            model for model in models
-            if model["quantization"]["type"]==quant
-        ]
+    # Filter: Quantization
+    if model_input.get("quantization"):
+        filtered_list = [m for m in filtered_list if m["quantization"]["type"] == model_input["quantization"]]
 
-    filteredmodels = filter_by_cpuOnly(benchDB,cpuOnly)
+    # Filter: Specific Model Name
+    if model_input.get("filter") and model_input.get("name"):
+        filtered_list = [m for m in filtered_list if m["model_name"] == model_input["name"]]
 
-    if precisionPref != "":
-        filteredmodels = filter_by_precision(filteredmodels,precisionPref)
+    logger.info(f"Models after basic filtering: {len(filtered_list)}")
 
-    if inputdata["model"]["filter"] != False:
-        filteredmodels = filter_by_model(filteredmodels,modelPreference)
 
-    if quantizationPreference != "":
-        filteredmodels = filter_by_quantization(filteredmodels,quantizationPreference)
-
-    if inputdata["hardware"]["GPU"]["filter"] != False:
-        filteredmodels = filter_by_gpu(filteredmodels,gpuPref)
-
-    accuracy_pref = inputdata["metrics"]["accuracy"]
-    inference_speed_pref = inputdata["metrics"]["inference_speed"]
-    stora_con_pref = inputdata["metrics"]["storage_consumption"]
-    throughput_pref = inputdata["metrics"]["throughput"]
-
-    logger.info(f"User preferences: Accuracy={accuracy_pref}, Inference Speed={inference_speed_pref}, Storage Consumption={stora_con_pref}, Throughput={throughput_pref}")
-    logger.info("="*80)
-
-    total = float(accuracy_pref) + float(inference_speed_pref) + float(stora_con_pref)
-    acc_norm  = float(accuracy_pref) / total
-    inf_norm = float(inference_speed_pref) / total
-    stor_norm = float(stora_con_pref) / total
-    throu_norm = float(throughput_pref) / total
-
-    accuracies = [m["benchmark"]["accuracy_top1"]   for m in filteredmodels]
-    latencies  = [m["benchmark"]["latency_ms_per_sample"]        for m in filteredmodels]
-    sizes      = [m["artifact"]["disk_size_mb"]     for m in filteredmodels]
-    throughputs = [m["benchmark"]["throughput_fps"]     for m in filteredmodels]
-
-    acc_min, acc_max = min(accuracies), max(accuracies)
-    lat_min, lat_max = min(latencies),  max(latencies)
-    size_min, size_max = min(sizes),    max(sizes)
-    throughput_min, throughput_max = min(throughputs), max(throughputs)
-
-    logger.info("Normalizing model metrics...")
-    logger.info("="*80)
-
-    scores = []
-
-    for mod in filteredmodels:
-
-        model_throughput = mod["benchmark"]["throughput_fps"]
-        model_latency = mod["benchmark"]["latency_ms_per_sample"]
-        model_accuracy = mod["benchmark"]["accuracy_top1"]
-        model_storage= mod["artifact"]["disk_size_mb"]
-
-        if acc_max == acc_min:
-            mod_norm_acc = 1.0
+    # SCHRITT 3: Constraint Checking (Gatekeeper)
+    valid_models = []
+    logger.info("Step 3: Checking hard constraints...")
+    
+    for m in filtered_list:
+        is_valid, reason = check_constraints(m, constraints_input)
+        if is_valid:
+            valid_models.append(m)
         else:
-            mod_norm_acc = (model_accuracy - acc_min) / (acc_max - acc_min)
+            logger.debug(f"Model {m['model_name']} rejected: {reason}")
+            
+    logger.info(f"Models passing constraints: {len(valid_models)}")
 
-        if lat_max == lat_min:
-            mod_norm_latency = 1.0
-        else:
-            mod_norm_latency = (lat_max - model_latency) / (lat_max - lat_min)
+    if not valid_models:
+        logger.warning("No models found that satisfy all constraints!")
+        return # Oder leer zurückgeben
 
-        if size_max == size_min:
-            mod_norm_size = 1.0
-        else:
-            mod_norm_size = (size_max - model_storage) / (size_max - size_min)
+    # SCHRITT 4: TOPSIS Scoring
+    logger.info("Step 4: Calculating TOPSIS scores...")
 
-        if acc_max == acc_min:
-            mod_norm_throughput = 1.0
-        else:
-            mod_norm_throughput = (model_throughput - throughput_min) / (throughput_max - throughput_min)
+    # A. Datenmatrix aufbauen
+    # Spalten: [Accuracy (+), Latency (-), Storage (-), Throughput (+)]
+    # (+) = Benefit (mehr ist besser), (-) = Cost (weniger ist besser)
+    data_matrix = []
+    for m in valid_models:
+        data_matrix.append([
+            m["benchmark"]["accuracy_top1"],
+            m["benchmark"]["latency_ms_per_sample"],
+            m["artifact"]["disk_size_mb"],
+            m["benchmark"]["throughput_fps"]
+        ])
+    
+    X = np.array(data_matrix, dtype=np.float64)
 
-        score = (
-            mod_norm_acc     * acc_norm      +
-            mod_norm_latency   * inf_norm  +
-            mod_norm_size * stor_norm +
-            mod_norm_throughput * throu_norm
-        )
+    # B. Vektor-Normalisierung
+    # Vermeidet Division durch Null mit np.clip oder eps
+    column_norms = np.sqrt(np.sum(X**2, axis=0))
+    column_norms[column_norms == 0] = 1.0 # Safety
+    X_norm = X / column_norms
 
-        scores.append({
-            "model": mod["model_name"],
-            "score": score,
+    # C. Gewichtung
+    # Weights normalisieren (Summe = 1)
+    raw_weights = [
+        float(metrics_input["accuracy"]),
+        float(metrics_input["inference_speed"]),     # für Latency
+        float(metrics_input["storage_consumption"]), # für Storage
+        float(metrics_input["throughput"])
+    ]
+    total_weight = sum(raw_weights)
+    if total_weight == 0: total_weight = 1 # Safety
+    weights = np.array(raw_weights) / total_weight
+
+    X_weighted = X_norm * weights
+
+    # D. Ideal Best und Ideal Worst definieren
+    # Acc (0): Max is Best
+    # Lat (1): Min is Best
+    # Stor (2): Min is Best
+    # Thr (3): Max is Best
+    
+    ideal_best = [
+        np.max(X_weighted[:, 0]), # Max Acc
+        np.min(X_weighted[:, 1]), # Min Lat
+        np.min(X_weighted[:, 2]), # Min Size
+        np.max(X_weighted[:, 3])  # Max Thr
+    ]
+    
+    ideal_worst = [
+        np.min(X_weighted[:, 0]), # Min Acc
+        np.max(X_weighted[:, 1]), # Max Lat
+        np.max(X_weighted[:, 2]), # Max Size
+        np.min(X_weighted[:, 3])  # Min Thr
+    ]
+
+    # E. Euklidische Distanzen berechnen
+    # axis=1 summiert über die Spalten (Kriterien) für jede Zeile (Modell)
+    dist_best = np.sqrt(np.sum((X_weighted - ideal_best)**2, axis=1))
+    dist_worst = np.sqrt(np.sum((X_weighted - ideal_worst)**2, axis=1))
+
+    # F. TOPSIS Score berechnen
+    # Score = Dist_Worst / (Dist_Best + Dist_Worst)
+    # Nahe 1 = Nahe am Ideal, Fern vom Worst
+    topsis_scores = dist_worst / (dist_best + dist_worst + 1e-9) # Epsilon für Stabilität
+
+    # Ergebnisse zusammenführen
+    final_results = []
+    for i, model in enumerate(valid_models):
+        final_results.append({
+            "model": model["model_name"],
+            "score": topsis_scores[i],
+            "benchmark_used": model["benchmark"], # Info für den User
+            "hardware_context": model["hardware"]["DEVICE_NAME"] # Woher stammen die Daten?
         })
 
-    scores_sorted = sorted(scores, key=lambda x: x['score'], reverse=True)
+    # Sortieren
+    results_sorted = sorted(final_results, key=lambda x: x['score'], reverse=True)
 
-    logger.info(f"Top recommended models based on preferences:")
-
-    counter = 1
-    for entry in scores_sorted:
-        logger.info(f"{counter}. | Model: {entry['model']} - Score: {entry['score']:.4f}")
-        counter = counter +1
+    # Output
+    logger.info(f"Top recommended models (TOPSIS Ranked):")
+    logger.info("-" * 80)
+    
+    for i, entry in enumerate(results_sorted[:5]): # Top 5
+        logger.info(f"{i+1}. | {entry['model']}")
+        logger.info(f"    Score: {entry['score']:.4f}")
+        logger.info(f"    Hardware Match: {entry['hardware_context']}")
+        logger.info(f"    Metrics: Acc={entry['benchmark_used']['accuracy_top1']:.2f}, "
+                    f"Lat={entry['benchmark_used']['latency_ms_per_sample']:.2f}ms, "
+                    f"FPS={entry['benchmark_used']['throughput_fps']:.1f}")
+        logger.info("-" * 40)
 
 def inferece(ctx: Context, args: argparse.Namespace):
     logger.info("Starting inference process...")
